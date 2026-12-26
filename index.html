@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>わたしの頁</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 4rem 1.5rem;
+      background: #faf7f0;
+      color: #33302a;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+      line-height: 1.9;
+    }
+    main { max-width: 32rem; margin: 0 auto; }
+    h1 { margin: 0 0 3rem; font-size: 2.2rem; letter-spacing: 0.1em; }
+    h2 { margin: 2.5rem 0 0.5rem; font-size: 1.1rem; color: #8a4b32; }
+    ul { margin: 0; padding-left: 1.3rem; }
+    p { margin: 0; }
+    #recent-memos { padding-left: 1.3rem; }
+    #recent-memos li { margin: 0.25rem 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>わたしの頁</h1>
+
+    <h2>好きな物</h2>
+    <!-- 下の三つを、自分の好きな物に書きかえる -->
+    <ul>
+      <li>(好きな物 その一)</li>
+      <li>(好きな物 その二)</li>
+      <li>(好きな物 その三)</li>
+    </ul>
+
+    <h2>今作りたい物</h2>
+    <!-- 下の一行を、今作りたい物に書きかえる -->
+    <p>(今作りたい物を一行で)</p>
+
+    <h2>さいきんの覚え書き</h2>
+    <ul id="recent-memos" aria-live="polite"></ul>
+  </main>
+  <script>
+    fetch("memo.md")
+      .then(response => {
+        if (!response.ok) throw new Error("メモを読み込めませんでした");
+        return response.text();
+      })
+      .then(text => {
+        const lines = text.split(/\r?\n/).filter(line => line.trim()).slice(-3);
+        const list = document.getElementById("recent-memos");
+        lines.forEach(line => {
+          const item = document.createElement("li");
+          item.textContent = line;
+          list.appendChild(item);
+        });
+      })
+      .catch(() => {
+        document.getElementById("recent-memos").textContent = "読み込めませんでした";
+      });
+  </script>
+</body>
+</html>
